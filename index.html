@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrivacyCore - All-In-One Secure Toolkit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #020617; color: #e2e8f0; font-family: system-ui, sans-serif; }
+        .glass-card { background: rgba(15, 23, 42, 0.9); border: 1px solid #1e293b; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+        .tab-active { border-bottom: 2px solid #22d3ee; color: #22d3ee; }
+        .custom-scroll::-webkit-scrollbar { width: 5px; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .neon-glow:focus { box-shadow: 0 0 10px rgba(34, 211, 238, 0.2); border-color: #22d3ee; }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto">
+        <!-- Header Section -->
+        <header class="text-center mb-8 space-y-2">
+            <div class="inline-block p-2 bg-cyan-500/10 rounded-2xl border border-cyan-500/20 mb-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-cyan-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="11" r="3"/><path d="m10 13 4-4"/></svg>
+            </div>
+            <h1 class="text-4xl font-black tracking-tighter text-white">PRIVACY<span class="text-cyan-400 text-3xl italic">CORE</span></h1>
+            <p class="text-slate-500 font-mono text-xs uppercase tracking-[0.3em]">Developer: Sudhir Kumar • Zero-Knowledge</p>
+        </header>
+
+        <!-- Tool Selection Tabs -->
+        <div class="flex justify-center gap-6 mb-8 border-b border-slate-800 text-sm font-bold overflow-x-auto pb-2">
+            <button onclick="switchTab('repeater')" id="btn-repeater" class="tab-btn pb-2 transition-all tab-active whitespace-nowrap">TEXT REPEATER / TOOLS</button>
+            <button onclick="switchTab('passgen')" id="btn-passgen" class="tab-btn pb-2 transition-all text-slate-500 hover:text-white whitespace-nowrap">PWD GENERATOR</button>
+            <button onclick="switchTab('encoder')" id="btn-encoder" class="tab-btn pb-2 transition-all text-slate-500 hover:text-white whitespace-nowrap">ENCODER/SECRET</button>
+        </div>
+
+        <main class="glass-card rounded-3xl p-6 md:p-10 relative overflow-hidden">
+            
+            <!-- 1. TEXT REPEATER & TOOLS TAB -->
+            <div id="tab-repeater" class="tab-content space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Input & Controls -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Input Stream</label>
+                            <span id="charCount" class="text-[10px] text-cyan-500 font-mono">CHARS: 0</span>
+                        </div>
+                        <textarea id="repInput" rows="6" oninput="updateStats()" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 focus:border-cyan-500 outline-none transition-all neon-glow" placeholder="Enter text to repeat or transform..."></textarea>
+                        
+                        <!-- Quick Transform Buttons -->
+                        <div class="grid grid-cols-4 gap-2">
+                            <button onclick="transformText('upper')" class="text-[9px] font-bold bg-slate-800 p-2 rounded hover:bg-slate-700 transition">UPPER</button>
+                            <button onclick="transformText('lower')" class="text-[9px] font-bold bg-slate-800 p-2 rounded hover:bg-slate-700 transition">LOWER</button>
+                            <button onclick="transformText('reverse')" class="text-[9px] font-bold bg-slate-800 p-2 rounded hover:bg-slate-700 transition">REVERSE</button>
+                            <button onclick="clearAll()" class="text-[9px] font-bold bg-red-900/20 text-red-400 p-2 rounded hover:bg-red-900/40 transition">CLEAR</button>
+                        </div>
+
+                        <!-- Find & Replace Sub-module -->
+                        <div class="grid grid-cols-2 gap-2">
+                            <input type="text" id="findText" placeholder="Find..." class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs outline-none">
+                            <input type="text" id="replaceText" placeholder="Replace..." class="bg-slate-900 border border-slate-800 rounded-lg p-2 text-xs outline-none">
+                            <button onclick="handleFindReplace()" class="col-span-2 text-[10px] bg-slate-700 p-1.5 rounded hover:bg-slate-600 font-bold uppercase">Execute Find & Replace</button>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4 border-t border-slate-800 pt-4">
+                            <div>
+                                <label class="text-[10px] text-slate-500 block mb-1 uppercase">Repeat Count</label>
+                                <input type="number" id="repCount" value="10" class="w-full bg-slate-900 border border-slate-800 rounded-xl p-2 outline-none focus:border-cyan-500">
+                            </div>
+                            <div class="flex flex-col justify-center gap-2">
+                                <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" id="repNewLine" checked class="accent-cyan-500"> New Line</label>
+                                <label class="flex items-center gap-2 text-xs cursor-pointer"><input type="checkbox" id="repIndex" class="accent-cyan-500"> Numbering</label>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="handleRepeat()" class="bg-cyan-600 hover:bg-cyan-500 py-3 rounded-xl font-bold transition-all shadow-lg shadow-cyan-900/20 uppercase text-xs">Repeat Text</button>
+                            <button onclick="handleBlank()" class="bg-slate-700 hover:bg-slate-600 py-3 rounded-xl font-bold transition-all uppercase text-xs">Blank Text</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Output Area -->
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase">Generated Output</label>
+                            <button onclick="copy('repOutput')" class="text-[10px] bg-cyan-500/10 text-cyan-400 px-3 py-1 rounded-full border border-cyan-500/30 hover:bg-cyan-500 hover:text-black transition">COPY ALL</button>
+                        </div>
+                        <textarea id="repOutput" readonly rows="14" class="w-full bg-black/40 border border-slate-800 rounded-2xl p-4 text-sm font-mono text-cyan-100 outline-none custom-scroll" placeholder="Output will appear here..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. PASSWORD GENERATOR TAB -->
+            <div id="tab-passgen" class="tab-content hidden space-y-8 max-w-xl mx-auto text-center py-10">
+                <div class="p-8 bg-slate-950 rounded-3xl border border-slate-800 relative">
+                    <div id="passDisplay" class="text-2xl md:text-3xl font-mono text-cyan-400 break-all mb-6 tracking-widest">••••••••••••••••</div>
+                    <div class="flex gap-2 justify-center">
+                        <button onclick="handlePassGen()" class="bg-cyan-600 px-8 py-3 rounded-xl font-bold hover:bg-cyan-500 transition-all uppercase text-xs tracking-wider">Generate Key</button>
+                        <button onclick="copy('passDisplay')" class="bg-slate-800 px-4 py-3 rounded-xl hover:bg-slate-700 transition-all uppercase text-xs">Copy</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-left glass-card p-6 rounded-2xl border-slate-800">
+                    <div>
+                        <label class="text-[10px] text-slate-500 uppercase font-bold">Length: <span id="lenVal" class="text-cyan-400">16</span></label>
+                        <input type="range" id="passLen" min="8" max="128" value="16" oninput="document.getElementById('lenVal').innerText = this.value" class="w-full accent-cyan-500 mt-4">
+                    </div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <label class="flex items-center gap-3 text-sm cursor-pointer group"><input type="checkbox" id="passSym" checked class="w-4 h-4 accent-cyan-500"> <span class="group-hover:text-cyan-400 transition">Include Symbols</span></label>
+                        <label class="flex items-center gap-3 text-sm cursor-pointer group"><input type="checkbox" id="passNum" checked class="w-4 h-4 accent-cyan-500"> <span class="group-hover:text-cyan-400 transition">Include Numbers</span></label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. ENCODER TAB -->
+            <div id="tab-encoder" class="tab-content hidden space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase">Original Message</label>
+                        <textarea id="encIn" rows="8" class="w-full bg-slate-950 border border-slate-800 rounded-2xl p-4 focus:border-cyan-500 outline-none" placeholder="Enter sensitive text to encode..."></textarea>
+                        <div class="flex gap-3">
+                            <button onclick="handleEncode('base64')" class="flex-1 bg-cyan-900/20 text-cyan-400 border border-cyan-900/40 hover:bg-cyan-900/40 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Base64 Encode</button>
+                            <button onclick="handleEncode('binary')" class="flex-1 bg-cyan-900/20 text-cyan-400 border border-cyan-900/40 hover:bg-cyan-900/40 py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Binary Encode</button>
+                        </div>
+                    </div>
+                    <div class="space-y-4">
+                        <label class="text-[10px] font-bold text-slate-500 uppercase tracking-widest text-cyan-500">Cipher Output</label>
+                        <textarea id="encOut" rows="8" class="w-full bg-black/40 border border-slate-800 rounded-2xl p-4 text-sm font-mono text-cyan-200 outline-none custom-scroll" placeholder="Encoded cipher will appear here..."></textarea>
+                        <button onclick="handleDecode()" class="w-full border border-cyan-500 bg-cyan-500/5 text-cyan-400 py-3 rounded-xl text-xs font-bold hover:bg-cyan-500 hover:text-black transition-all uppercase tracking-widest">Decode Cipher Back</button>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <footer class="mt-8 text-center space-y-2">
+            <p class="text-slate-600 text-[10px] font-mono uppercase tracking-widest">Offline Secure Toolkit v3.0 • KeyForge Personal Brand</p>
+        </footer>
+    </div>
+
+    <script>
+        // --- NAVIGATION ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('tab-active', 'text-white');
+                el.classList.add('text-slate-500');
+            });
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+            document.getElementById('btn-' + tabName).classList.add('tab-active', 'text-white');
+        }
+
+        // --- CORE UTILITY ---
+        function updateStats() {
+            const val = document.getElementById('repInput').value;
+            document.getElementById('charCount').innerText = `CHARS: ${val.length}`;
+        }
+
+        async function copy(id) {
+            const el = document.getElementById(id);
+            const val = el.value || el.innerText;
+            if(!val || val.includes('•')) return;
+            try {
+                await navigator.clipboard.writeText(val);
+                alert("Data Copied to Clipboard!");
+            } catch(e) { alert("Copy failed!"); }
+        }
+
+        function clearAll() {
+            document.getElementById('repInput').value = "";
+            document.getElementById('repOutput').value = "";
+            updateStats();
+        }
+
+        // --- TEXT TOOLS ---
+        function transformText(type) {
+            const input = document.getElementById('repInput');
+            if(type === 'upper') input.value = input.value.toUpperCase();
+            if(type === 'lower') input.value = input.value.toLowerCase();
+            if(type === 'reverse') input.value = input.value.split("").reverse().join("");
+            updateStats();
+        }
+
+        function handleFindReplace() {
+            const input = document.getElementById('repInput');
+            const find = document.getElementById('findText').value;
+            const replace = document.getElementById('replaceText').value;
+            if(!find) return alert("Search term empty");
+            input.value = input.value.split(find).join(replace);
+        }
+
+        function handleRepeat() {
+            const input = document.getElementById('repInput').value;
+            const count = parseInt(document.getElementById('repCount').value) || 0;
+            const newLine = document.getElementById('repNewLine').checked;
+            const index = document.getElementById('repIndex').checked;
+            if(!input) return alert("Please enter text");
+            
+            let arr = [];
+            for(let i=1; i<=count; i++) {
+                arr.push(index ? `${i}. ${input}` : input);
+            }
+            document.getElementById('repOutput').value = arr.join(newLine ? "\n" : " ");
+        }
+
+        function handleBlank() {
+            const count = parseInt(document.getElementById('repCount').value) || 10;
+            document.getElementById('repOutput').value = "‎".repeat(count);
+        }
+
+        // --- PASSWORD GEN ---
+        function handlePassGen() {
+            const len = document.getElementById('passLen').value;
+            const sym = document.getElementById('passSym').checked;
+            const num = document.getElementById('passNum').checked;
+            let charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            if(num) charset += "0123456789";
+            if(sym) charset += "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            
+            let retVal = "";
+            const uint32 = new Uint32Array(parseInt(len));
+            window.crypto.getRandomValues(uint32);
+            for (let i = 0; i < len; i++) {
+                retVal += charset[uint32[i] % charset.length];
+            }
+            document.getElementById('passDisplay').innerText = retVal;
+        }
+
+        // --- ENCODER / DECODER ---
+        function handleEncode(mode) {
+            const input = document.getElementById('encIn').value;
+            if(!input) return alert("Input empty");
+            if(mode === 'base64') {
+                document.getElementById('encOut').value = btoa(unescape(encodeURIComponent(input)));
+            } else {
+                document.getElementById('encOut').value = input.split('').map(char => char.charCodeAt(0).toString(2).padStart(8, '0')).join(' ');
+            }
+        }
+
+        function handleDecode() {
+            const input = document.getElementById('encOut').value.trim();
+            if(!input) return alert("Cipher empty");
+            try {
+                if(/^[01\s]+$/.test(input)) {
+                    const text = input.split(' ').map(bin => String.fromCharCode(parseInt(bin, 2))).join('');
+                    document.getElementById('encIn').value = text;
+                } else {
+                    document.getElementById('encIn').value = decodeURIComponent(escape(atob(input)));
+                }
+            } catch(e) { alert("Invalid Format for Decoding!"); }
+        }
+    </script>
+</body>
+</html>
